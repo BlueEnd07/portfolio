@@ -329,16 +329,6 @@
       </div>
     </a>
     <div class="minis">
-      <a class="case mini reveal" href="projects/nJJV36.html">
-        <div class="case-media"><img src="assets/artstation/nJJV36_0.jpg" alt="" loading="lazy"></div>
-        <div class="case-body">
-          <span class="client">Personal</span>
-          <h3>JungleCat Beverage</h3>
-          <p>Product animation and renders for a drink can, made in Blender.</p>
-          <div class="chips"><span>Product animation</span><span>Label design</span><span>Lighting</span></div>
-          <span class="go">View project →</span>
-        </div>
-      </a>
       <a class="case mini reveal" href="projects/0ldGy8.html">
         <div class="case-media"><img src="assets/artstation/0ldGy8_0.jpg" alt="" loading="lazy"></div>
         <div class="case-body">
@@ -356,16 +346,6 @@
           <h3>Pixel-Art Game House</h3>
           <p>Pixel art is hard, so I made it from 3D instead: a game house rendered as pixel art.</p>
           <div class="chips"><span>Pixel art from 3D</span><span>Game asset</span></div>
-          <span class="go">View project →</span>
-        </div>
-      </a>
-      <a class="case mini reveal" href="projects/4NRJbl.html">
-        <div class="case-media"><img src="assets/artstation/4NRJbl_0.jpg" alt="" loading="lazy"></div>
-        <div class="case-body">
-          <span class="client">Personal</span>
-          <h3>Stylized Car Animation</h3>
-          <p>A cartoon-shaded car with toon materials, painterly trees and a bouncy camera.</p>
-          <div class="chips"><span>NPR / toon</span><span>Animation</span></div>
           <span class="go">View project →</span>
         </div>
       </a>
@@ -484,11 +464,11 @@ const RENDERS = [
   Not ready yet? Leave out poster/embed/src and use status:"wip"; it shows as "In progress".
 */
 const LAB = [
-  {type:"nsfc", big:true, title:"Sensitive content",
-   desc:"This card has been blurred for your protection. Proceed with caution."},
-  {type:"splat", status:"live", title:"Gaussian Splats — 3 captures",
+  {type:"splat", big:true, status:"live", title:"Gaussian Splats — 3 captures",
    poster:"assets/lab/splats/card.jpg", link:"projects/splats.html",
    desc:"The Keus office lobby, a games room and a night cycle track, captured on camera and turned into Gaussian splats. Open it to fly through all three in 3D."},
+  {type:"nsfc", title:"Sensitive content",
+   desc:"This card has been blurred for your protection. Proceed with caution."},
 ];
 
 function labMedia(it, i){
