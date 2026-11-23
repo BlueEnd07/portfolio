@@ -9,8 +9,9 @@ Portfolio of Lokesh Rawat, a 3D artist in Hyderabad. It covers 2 years of in-hou
 | Section | What it shows |
 | --- | --- |
 | **Work** | The Keus case study (consoles, wireless, spaces) and personal projects: Blender Pills and Pixel-Art Game House |
-| **Lab** | Gaussian splats you can explore in 3D (Keus Office, Game Area, Night Ride), plus the hidden "NSFC" page of AI experiments |
+| **Splats** | Three Gaussian splats you can fly through right on the homepage (Keus Office, Game Area, Night Ride) |
 | **Renders** | Personal render studies. Each one opens its own project page |
+| **AI corner** | A separate card for the hidden "NSFC" page of AI experiments |
 | **About / Contact** | A short bio and how to get in touch |
 
 ## How it's built
@@ -18,7 +19,7 @@ Portfolio of Lokesh Rawat, a 3D artist in Hyderabad. It covers 2 years of in-hou
 It's a plain static site: HTML, CSS and a little JavaScript, with no framework and no build step. GitHub Pages serves it straight from the `main` branch.
 
 ```
-index.html                  homepage (Work, Lab, Renders, About, Contact)
+index.html                  homepage (Work, Splats, Renders, AI corner, About, Contact)
 projects/
   keus.html                 Keus case study (consoles · wireless · spaces)
   splats.html               all Gaussian splats on one page
@@ -41,8 +42,7 @@ Open `index.html` in a browser. You don't need a server.
 Most homepage content comes from short lists at the bottom of `index.html`.
 
 - **A personal render:** add a line to `RENDERS`, e.g. `{img:"assets/artstation/ID_0.jpg", title:"Name"}`, and create a matching `projects/ID.html`.
-- **A Lab card:** add a line to `LAB`. A card with `link:` is fully clickable and opens that page.
-- **A new splat:** publish it in SuperSplat. The scene page is `https://superspl.at/scene/XXXX` and the embed is `https://superspl.at/s?id=XXXX`. Copy one of the sections in `projects/splats.html`, change the id, and save a poster image in `assets/lab/`.
+- **A new splat:** publish it in SuperSplat. The scene page is `https://superspl.at/scene/XXXX` and the embed is `https://superspl.at/s?id=XXXX`. Add a line to `SPLATS` in `index.html` (id, title, poster), save the poster in `assets/lab/`, and copy one of the sections in `projects/splats.html` too.
 - **Looping video:** use `<video class="loop" data-src="clip.mp4" poster="clip.jpg" muted loop playsinline preload="none">`. `motion.js` loads it only when it scrolls into view.
 
 ### Preparing media

@@ -204,6 +204,23 @@
   .lab-body h3{font-size:1.15rem;font-weight:800;line-height:1.25;margin-bottom:6px}
   .lab-body p{color:var(--muted);font-size:.92rem}
 
+  /* ---------- splats on the home page ---------- */
+  .splat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:980px){.splat-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.splat-grid{grid-template-columns:1fr}}
+  .splat-card .lab-media{aspect-ratio:4/3}
+  .splat-card .num{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);display:block;margin-bottom:4px}
+  .splat-card .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:.88rem}
+  .splat-card .links a{font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--coral)}
+  .splat-card .links a:hover{color:var(--coral)}
+  .hint-line{color:var(--muted);font-size:.88rem;margin-top:18px}
+
+  /* ---------- AI corner (kept apart on purpose) ---------- */
+  .ai-corner{display:grid;grid-template-columns:1fr minmax(280px,380px);gap:44px;align-items:center}
+  @media(max-width:760px){.ai-corner{grid-template-columns:1fr}}
+  .ai-corner .desc{margin-bottom:0}
+  .ai-corner .tag-row{margin-top:20px}
+
   /* ---------- NSFC card + "are you sure?" dialog ---------- */
   .nsfc{cursor:pointer;text-align:left;font:inherit;color:inherit;padding:0}
   .nsfc-bg{background:
@@ -280,7 +297,7 @@
 <nav>
   <a class="brand" href="#top">LR ✦</a>
   <a href="#work">Work</a>
-  <a href="#lab">Lab</a>
+  <a href="#splats">Splats</a>
   <a href="#renders">Renders</a>
   <a href="#about">About</a>
   <a href="#contact">Say hi</a>
@@ -299,7 +316,7 @@
   </p>
   <div class="hero-cta">
     <a class="btn fill" href="#work">See my work</a>
-    <a class="btn" href="#lab">What I'm exploring</a>
+    <a class="btn" href="#splats">Fly through my splats</a>
   </div>
 </header>
 
@@ -353,27 +370,24 @@
   </div>
 </section>
 
-<!-- ================= LAB (new tech: splats, Unreal, AI) ================= -->
-<section id="lab">
+<!-- ================= GAUSSIAN SPLATS ================= -->
+<section id="splats">
   <div class="reveal">
-    <span class="kicker k-leaf">Lab</span>
-    <h2>What I'm exploring right now 🧪</h2>
+    <span class="kicker k-leaf">Gaussian splats</span>
+    <h2>Real places you can fly through 🛰️</h2>
     <p class="desc">
-      Real-time engines and captured reality. These are in progress right now.
-      Open a project to see how it was made and fly through the splat in 3D. I also build
-      AI workflows in ComfyUI and train my own LoRAs.
+      Places I filmed on camera and turned into Gaussian splats: explorable 3D, right here in the
+      browser. Hit play on any of them to look around. A first step towards digital twins of real spaces.
     </p>
   </div>
-  <div class="lab-grid" id="labGrid"></div>
+  <div class="splat-grid" id="splatGrid"></div>
+  <p class="hint-line reveal">Drag to look around, scroll to move. Only one loads at a time to go easy on your GPU.</p>
   <div class="tag-row reveal">
     <span class="tag">Gaussian Splatting</span>
     <span class="tag">Digital Twins</span>
+    <span class="tag">Camera Tracking</span>
     <span class="tag">Unreal Engine</span>
     <span class="tag">Real-time</span>
-    <span class="tag">Drone Capture</span>
-    <span class="tag">ComfyUI</span>
-    <span class="tag">LoRA Training</span>
-    <span class="tag">Games</span>
   </div>
 </section>
 
@@ -388,6 +402,26 @@
     </p>
   </div>
   <div class="grid" id="rendersGrid"></div>
+</section>
+
+<!-- ================= AI CORNER (separate from the 3D work) ================= -->
+<section id="ai">
+  <div class="ai-corner">
+    <div class="reveal">
+      <span class="kicker k-grape">Side quest</span>
+      <h2>The AI corner 🤖</h2>
+      <p class="desc">
+        Separate from the 3D work above: I also build AI workflows in ComfyUI and train my own
+        LoRAs. It lives over here in its own corner, behind a warning label.
+      </p>
+      <div class="tag-row">
+        <span class="tag">ComfyUI</span>
+        <span class="tag">LoRA Training</span>
+        <span class="tag">Local AI</span>
+      </div>
+    </div>
+    <div id="aiCard"></div>
+  </div>
 </section>
 
 <!-- ================= ABOUT ================= -->
@@ -452,62 +486,65 @@ const RENDERS = [
 ];
 
 /*
-  LAB — new-tech experiments. To add something, add one line to this list.
-  Gaussian splat (SuperSplat): publish from the SuperSplat editor. Your scene page is
-    https://superspl.at/scene/XXXX; the embed link is https://superspl.at/s?id=XXXX.
-    Save a screenshot as the poster:
-    {type:"splat", title:"…", desc:"…", poster:"assets/lab/my-splat.jpg", embed:"https://superspl.at/s?id=XXXX", status:"live"},
-  Video file (Unreal etc.):
-    {type:"video", title:"…", desc:"…", src:"assets/lab/clip.mp4", poster:"assets/lab/clip.jpg", status:"live"},
-  YouTube video: same as a splat, with embed:"https://www.youtube-nocookie.com/embed/VIDEO_ID?autoplay=1"
-  Image: {type:"image", title:"…", desc:"…", img:"assets/…jpg", status:"live"},
-  Not ready yet? Leave out poster/embed/src and use status:"wip"; it shows as "In progress".
+  SPLATS — one line per capture. Publish from the SuperSplat editor: the scene page is
+  https://superspl.at/scene/XXXX and the embed link is https://superspl.at/s?id=XXXX.
+  Save a screenshot as the poster. "more" is an optional extra link.
 */
-const LAB = [
-  {type:"splat", big:true, status:"live", title:"Gaussian Splats — 3 captures",
-   poster:"assets/lab/splats/card.jpg", link:"projects/splats.html",
-   desc:"The Keus office lobby, a games room and a night cycle track, captured on camera and turned into Gaussian splats. Open it to fly through all three in 3D."},
-  {type:"nsfc", title:"Sensitive content",
-   desc:"This card has been blurred for your protection. Proceed with caution."},
+const SPLATS = [
+  {num:"01 · Interior", title:"Keus Office", id:"0ad2cab8", poster:"assets/lab/keus-office/poster.jpg",
+   alt:"Gaussian splat of the Keus office lobby: stone floor, lit ceiling cove and the glass entrance to reception",
+   desc:"The office entrance I walk into every morning. Glass, polished stone and plain walls make interiors a tough test."},
+  {num:"02 · Interior", title:"Game Area", id:"a178b859", poster:"assets/lab/pg-game-area/poster.jpg",
+   alt:"Gaussian splat of a games room: a blue ping-pong table under a glass skylight, with plants and a wooden floor",
+   desc:"A games room under a glass skylight. Strong daylight, reflections and see-through glass make it a stress test."},
+  {num:"03 · Street", title:"Night Ride", id:"92c1386f", poster:"assets/lab/splats/night-ride.jpg",
+   alt:"Gaussian splat render of the covered cycle track at night, with lane markings and street lights",
+   desc:"A Hyderabad cycle track at night, filmed one-handed from a bike. About a million splats, later taken into Unreal.",
+   more:{href:"projects/night-ride-splat.html", text:"How I made it →"}},
 ];
+const splatGrid = document.getElementById('splatGrid');
+splatGrid.innerHTML = SPLATS.map((it,i)=>`
+  <article class="lab splat-card reveal">
+    <div class="lab-media">
+      <img src="${it.poster}" alt="${it.alt}" loading="lazy">
+      <button class="play" type="button" data-i="${i}">▶ Fly through in 3D</button>
+    </div>
+    <div class="lab-body">
+      <span class="num">${it.num}</span>
+      <h3>${it.title}</h3>
+      <p>${it.desc}</p>
+      <div class="links">
+        <a href="https://superspl.at/scene/${it.id}" target="_blank" rel="noopener">Full screen ↗</a>
+        ${it.more?`<a href="${it.more.href}">${it.more.text}</a>`:''}
+      </div>
+    </div>
+  </article>`).join('');
+/* splats are heavy: load a viewer only on click, and only one at a time */
+const splatSaved = new Map();
+splatGrid.addEventListener('click',e=>{
+  const b = e.target.closest('.play'); if(!b) return;
+  const box = b.parentElement, it = SPLATS[+b.dataset.i];
+  splatSaved.forEach((html,o)=>{ o.innerHTML = html; });
+  splatSaved.clear();
+  splatSaved.set(box, box.innerHTML);
+  const f = document.createElement('iframe');
+  f.src = `https://superspl.at/s?id=${it.id}`; f.title = `${it.title}: Gaussian splat`;
+  f.allow = 'fullscreen; xr-spatial-tracking; autoplay';
+  f.setAttribute('allowfullscreen','');
+  box.replaceChildren(f);
+});
 
-function labMedia(it, i){
-  const ready = it.poster || it.img || it.src || it.embed;
-  if(!ready) return `<div class="lab-media empty" aria-hidden="true">${it.icon||'✨'}</div>`;
-  if(it.type==='image') return `<div class="lab-media"><img src="${it.img}" alt="${it.title}" loading="lazy"></div>`;
-  if(it.type==='video' && it.src) return `<div class="lab-media"><video src="${it.src}" poster="${it.poster||''}" muted loop playsinline controls preload="none"></video></div>`;
-  return `<div class="lab-media">${it.loop?`<video class="loop" data-src="${it.loop}" poster="${it.poster}" muted loop playsinline preload="none" aria-label="${it.title}"></video>`
-            : it.poster?`<img src="${it.poster}" alt="${it.title}" loading="lazy">`:''}
-            ${it.embed && !it.link?`<button class="play" data-lab="${i}">▶ Explore in 3D</button>`:''}</div>`;
-}
-document.getElementById('labGrid').innerHTML = LAB.map((it,i)=> it.type==='nsfc' ? `
-  <button type="button" class="lab nsfc reveal ${it.big?'big':''}" id="nsfcCard" aria-haspopup="dialog">
+/* AI corner: the blurred NSFC card */
+document.getElementById('aiCard').innerHTML = `
+  <button type="button" class="lab nsfc reveal" id="nsfcCard" aria-haspopup="dialog">
     <div class="lab-media nsfc-bg">
       <div class="warn"><b>⚠ NSFC</b><span>Not Safe For Creatives</span></div></div>
     <div class="lab-body">
       <span class="status">Click if you dare</span>
-      <h3>${it.title}</h3>
-      <p>${it.desc}</p>
+      <h3>Sensitive content</h3>
+      <p>This card has been blurred for your protection. Proceed with caution.</p>
     </div>
-  </button>` : `
-  <${it.link?`a href="${it.link}"`:'article'} class="lab reveal ${it.link?'lab-card':''} ${it.big?'big':''}">
-    ${labMedia(it,i)}
-    <div class="lab-body">
-      <span class="status ${it.status==='live'?'live':'wip'}">${it.status==='live'?'Live':'In progress'}</span>
-      <h3>${it.title}</h3>
-      <p>${it.desc}</p>
-      ${it.link?`<span class="lab-link">See the project →</span>`:''}
-    </div>
-  </${it.link?'a':'article'}>`).join('');
-/* splats are heavy: only load the 3D viewer when someone clicks */
-document.getElementById('labGrid').addEventListener('click',e=>{
-  const b = e.target.closest('.play'); if(!b) return;
-  const it = LAB[+b.dataset.lab];
-  const f = document.createElement('iframe');
-  f.src = it.embed; f.title = it.title; f.allow = 'fullscreen; xr-spatial-tracking; autoplay';
-  f.setAttribute('allowfullscreen','');
-  b.parentElement.replaceChildren(f);
-});
+  </button>`;
 
 /* NSFC: two "are you sure?" steps, then the AI page */
 (function(){
