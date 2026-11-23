@@ -9,7 +9,7 @@ Portfolio of Lokesh Rawat, a 3D artist in Hyderabad. It covers 2 years of in-hou
 | Section | What it shows |
 | --- | --- |
 | **Work** | The Keus case study (consoles, wireless, spaces) and personal projects: JungleCat, Blender Pills, Pixel-Art Game House, Stylized Car Animation |
-| **Lab** | Gaussian splats you can explore in 3D (Night Ride, Keus Office, Zoro Plush), plus the hidden "NSFC" page of AI experiments |
+| **Lab** | Gaussian splats you can explore in 3D (Keus Office, Game Area, Night Ride), plus the hidden "NSFC" page of AI experiments |
 | **Renders** | Personal render studies. Each one opens its own project page |
 | **About / Contact** | A short bio and how to get in touch |
 
