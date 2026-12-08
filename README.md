@@ -8,7 +8,7 @@ Portfolio of Lokesh Rawat, a 3D artist in Hyderabad. It covers 2 years of in-hou
 
 | Section | What it shows |
 | --- | --- |
-| **Work** | The Keus case study (consoles, wireless, spaces) and personal projects: Blender Pills and Pixel-Art Game House |
+| **Work** | The Keus case study (consoles, wireless, spaces) and personal projects: Juno (an AI picture rebuilt as a Blender character), Blender Pills and Pixel-Art Game House |
 | **Splats** | Three Gaussian splats (Keus Office, Game Area, Night Ride). Each card opens its own page, with the 3D fly-through at the top and the making-of below |
 | **Renders** | Personal render studies. Each one opens its own project page |
 | **AI corner** | A separate card for the hidden "NSFC" page of AI experiments |
@@ -22,6 +22,7 @@ It's a plain static site: HTML, CSS and a little JavaScript, with no framework a
 index.html                  homepage (Work, Splats, Renders, AI corner, About, Contact)
 projects/
   keus.html                 Keus case study (consoles · wireless · spaces)
+  juno.html                 Juno: AI still → AI turntable → splat → Blender model
   splats.html               all Gaussian splats on one page
   keus-office-splat.html    Keus Office splat page
   night-ride-splat.html     Night Ride behind the scenes

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juno — from one AI picture to a Blender model — Lokesh Rawat</title>
+<meta name="description" content="Behind the scenes: one AI-generated picture of a character, turned into an AI turntable, a Gaussian splat and then a clean, editable Blender model, by Lokesh Rawat.">
+<link rel="stylesheet" href="../assets/case.css">
+<style>
+  .kicker{background:var(--grape)}
+  .tall{aspect-ratio:3/4}
+  .p43{aspect-ratio:4/3}
+  .sq{aspect-ratio:1/1}
+  .duo{aspect-ratio:3/2}
+  .strip{aspect-ratio:15/4}
+  .hullf{aspect-ratio:12/5}
+  .matchf{aspect-ratio:9/4}
+  .fill{height:100%}
+  .cap.mid{left:calc(50% + 12px)}
+  .hint{color:var(--muted);font-size:.9rem;margin:10px 0 34px}
+  .facts{margin-top:34px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .stack{margin-bottom:22px}
+  .narrow{max-width:680px}
+  .credit{
+    background:#fff;border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:6px 6px 0 var(--ink);
+    padding:26px 30px;margin:60px 0 0;
+  }
+  .credit h2{font-size:1.05rem;font-weight:800;margin-bottom:8px}
+  .credit p{color:var(--muted);max-width:70ch}
+  @media(max-width:760px){.fill{height:auto;aspect-ratio:3/4}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="../index.html">LR ✦</a>
+  <a href="../index.html#work">← Work</a>
+  <a href="../index.html#contact">Say hi</a>
+</nav>
+
+<main>
+  <span class="kicker">Personal · Character · Behind the scenes</span>
+  <h1>Juno</h1>
+  <p class="sub">One AI picture of a character, rebuilt as a real Blender model</p>
+  <p class="lede">
+    Juno started as a single AI-generated picture. I wanted to know how far that picture
+    could go: could it become a real, editable 3D model? It took an AI turntable, a
+    Gaussian splat and a Blender model written in Python. Every step is below, including
+    the ones that went wrong.
+  </p>
+
+  <div class="frame light duo">
+    <video class="loop" data-src="../assets/work/juno/turn.mp4" poster="../assets/work/juno/turn.jpg" muted loop playsinline preload="none" aria-label="Two turntables side by side: on the left the AI-generated video of Juno, on the right the Blender model rendered from the same camera path"></video>
+    <span class="cap">AI video</span><span class="cap mid">Blender model, same camera</span>
+  </div>
+  <p class="hint">Left: the turntable a video model made. Right: the finished Blender model, rendered
+    from the same 124 camera positions.</p>
+
+  <dl class="facts">
+    <div><dt>Source</dt><dd>1 AI still</dd></div>
+    <div><dt>Capture</dt><dd>5 AI clips · 577 frames</dd></div>
+    <div><dt>Splat</dt><dd>378,892 gaussians</dd></div>
+    <div><dt>Model</dt><dd>92 objects · 58,065 faces</dd></div>
+    <div><dt>Materials</dt><dd>29, built from nodes</dd></div>
+    <div><dt>Tools</dt><dd>ComfyUI · Spirula · Blender · Claude</dd></div>
+  </dl>
+
+  <section class="note">
+    <h2><span>01 · Design</span>A character from a description</h2>
+    <p>
+      The first picture came from Krea 2 in ComfyUI, from a written description: a sleepy
+      teenager, a thick blue scarf, a black puffer vest, mismatched socks, a handheld console
+      and a small moon floating over her head. Qwen-Image then redrew the same character as
+      a flat 2D turnaround, to check that the design still worked from the front, the side
+      and the back.
+    </p>
+  </section>
+
+  <div class="row feature">
+    <div class="frame light p43 zoom"><img src="../assets/work/juno/sheet2d.jpg" alt="Flat 2D character sheet of Juno: front, side and back views and a head close-up, with a blue scarf, black vest, olive shorts and a yellow moon above her head" loading="lazy"><span class="cap">2D turnaround · Qwen-Image</span></div>
+    <div class="frame light fill zoom"><img src="../assets/work/juno/toy.jpg" alt="The first AI still of Juno as a soft toy-like 3D figure on an off-white background" loading="lazy"><span class="cap">First still · Krea 2</span></div>
+  </div>
+
+  <section class="note">
+    <h2><span>02 · Turntable</span>Five AI videos instead of a photo shoot</h2>
+    <p>
+      There is no real Juno to photograph, so a video model walked around her for me.
+      MiniMax H3 took the still as both the first and the last frame and filled in a full
+      loop between them. I made five clips of five seconds each: three orbits (eye level,
+      from above, from the floor) and two with the camera moving up and down. That gave 577
+      frames, each with a mask that cuts her out from the background.
+    </p>
+  </section>
+
+  <div class="frame light strip"><video class="loop" data-src="../assets/work/juno/loops.mp4" poster="../assets/work/juno/loops.jpg" muted loop playsinline preload="none" aria-label="The five AI-generated clips playing side by side: an eye-level orbit, a high orbit, a low orbit and two clips where the camera moves vertically"></video><span class="cap">5 clips · 577 frames</span></div>
+
+  <section class="note">
+    <h2><span>03 · Splat</span>A splat that only half worked</h2>
+    <p>
+      I trained a Gaussian splat from those frames in Spirula: 30,000 steps, 378,892
+      gaussians. The first try looked right from the cameras it was trained on and squashed
+      thin from anywhere else. Locking the lens to a simple pinhole and using the masks fixed
+      the shape. The last one is still ghosted around the hands and legs, because an AI
+      video is not a solid object: the character shifts by a few pixels from one clip to
+      the next. A splat alone was not going to be the final model.
+    </p>
+  </section>
+
+  <div class="row three">
+    <div class="frame light tall zoom"><img src="../assets/work/juno/splat-1.jpg" alt="First splat seen from a new angle: the character is stretched thin and noisy" loading="lazy"><span class="cap">Try 1 · squashed</span></div>
+    <div class="frame light tall zoom"><img src="../assets/work/juno/splat-2.jpg" alt="Second splat seen from a new angle: the right proportions, but noisy" loading="lazy"><span class="cap">Try 2 · lens locked, masks on</span></div>
+    <div class="frame light tall zoom"><img src="../assets/work/juno/splat-final.jpg" alt="Final splat from the front: clear face and scarf, with ghosting around the hands, legs and boots" loading="lazy"><span class="cap">Final splat · ghosted</span></div>
+  </div>
+
+  <section class="note">
+    <h2><span>04 · Measuring</span>Carving her shape out of the masks</h2>
+    <p>
+      The masks turned out to be the cleanest data. If you carve away everything that falls
+      outside her outline in all 577 frames, what is left is her shape in 3D, in blocks of
+      about 8 mm. It can't show hollows, like the gap between an arm and the body, but it
+      works as a ruler: how tall the boots are, how wide the vest is, where the scarf ends.
+    </p>
+  </section>
+
+  <div class="frame hullf zoom"><img src="../assets/work/juno/hull.jpg" alt="The carved shape of Juno shown from the front, both sides and the back on a measuring grid, coloured from the video frames" loading="lazy"><span class="cap">Carved shape · 35,796 points</span></div>
+
+  <section class="note">
+    <h2><span>05 · Rebuild</span>A Blender model written as code</h2>
+    <p>
+      The model is not sculpted by hand. It is built by Python scripts that run in Blender,
+      written by Claude. Three AI agents worked side by side, one on the head, one on the
+      torso and one on the legs. Each one measured the carved shape, built its part,
+      rendered it from the same cameras as the video and compared the outline with the
+      mask, then tried again. The head took ten rounds and the legs seven. My part was to
+      direct: decide what counted as wrong and when a part was done.
+    </p>
+  </section>
+
+  <div class="row three">
+    <div class="frame light tall zoom"><img src="../assets/work/juno/part-head.jpg" alt="The head part on its own: hair, face and the moon" loading="lazy"><span class="cap">Head · 10 rounds</span></div>
+    <div class="frame light tall zoom"><img src="../assets/work/juno/part-torso.jpg" alt="The torso part on its own: scarf, vest, sweater, hands and console" loading="lazy"><span class="cap">Torso</span></div>
+    <div class="frame light tall zoom"><img src="../assets/work/juno/part-legs.jpg" alt="The legs part on its own: shorts, leggings, socks and boots" loading="lazy"><span class="cap">Legs · 7 rounds</span></div>
+  </div>
+  <div class="frame light matchf zoom"><img src="../assets/work/juno/match.jpg" alt="Six views of Juno in two rows: the AI video frames on top and the Blender model from the same cameras below" loading="lazy"><span class="cap">Top: AI frames · Bottom: Blender model</span></div>
+  <p class="hint">Same six cameras for both rows. At the last check the outlines overlapped by 94.5% from
+    the front, which is about as closely as the AI clips agree with each other.</p>
+
+  <section class="note">
+    <h2><span>06 · Clean-up</span>Better hands, a real console, tidier meshes</h2>
+    <p>
+      The first hands were lumpy and the console was a grey slab. A second pass rebuilt the
+      hands as simple quad meshes and gave the console a d-pad, buttons, speaker slots and a
+      tiny game on its screen. A last pass tidied the meshes: 2,009 triangles became 125, and
+      the faces Blender has to draw in the viewport dropped from 515,624 to 159,589. I also
+      tested lighter stitches for the scarf. They lost the knitted look, so the scarf kept
+      its original stitches.
+    </p>
+  </section>
+
+  <div class="row three">
+    <div class="frame light sq zoom"><img src="../assets/work/juno/hands-old.jpg" alt="Before: a lumpy hand holding a plain grey console with a blank green screen" loading="lazy"><span class="cap">Hands · before</span></div>
+    <div class="frame light sq zoom"><img src="../assets/work/juno/hands-new.jpg" alt="After: a cleaner hand with the thumb hooked over a detailed console showing a small game" loading="lazy"><span class="cap">Hands · after</span></div>
+    <div class="frame sq zoom"><img src="../assets/work/juno/scarf.jpg" alt="Four versions of the knitted scarf with different stitch densities: the original, 4 by 4, 5 by 5 and 6 by 5" loading="lazy"><span class="cap">Scarf stitch test</span></div>
+  </div>
+
+  <section class="note">
+    <h2><span>07 · The model</span>92 parts, no painted textures</h2>
+    <p>
+      Every piece is its own object: each boot, sock, pocket flap and console button. The
+      knit of the scarf is real geometry. The fleece, felt and plastic are 29 materials made
+      from nodes, and the only image in the file is the little game on the console screen.
+      She has no rig yet, so for now she only stands.
+    </p>
+  </section>
+
+  <div class="row two">
+    <div class="frame light tall zoom"><img src="../assets/work/juno/clay.jpg" alt="Clay render of the Juno model: one plain grey material, showing only the shapes" loading="lazy"><span class="cap">Clay · shapes only</span></div>
+    <div class="frame light tall zoom"><img src="../assets/work/juno/explode.jpg" alt="Exploded view of the Juno model: hair, head, face, scarf, sweater, vest, arms, shorts, leggings, socks and boots floating apart" loading="lazy"><span class="cap">Taken apart</span></div>
+  </div>
+
+  <section class="note">
+    <h2><span>08 · Renders</span>Juno in Blender</h2>
+    <p>
+      These are rendered in Cycles from the finished file, with three soft lights and a
+      plain backdrop.
+    </p>
+  </section>
+
+  <div class="row two">
+    <div class="frame light tall zoom"><img src="../assets/work/juno/hero.jpg" alt="Blender render of Juno from the front left: blue scarf, black vest, cream sweater, olive shorts and black and blue boots, with a yellow moon above her head" loading="lazy"></div>
+    <div class="frame light tall zoom"><img src="../assets/work/juno/back.jpg" alt="Blender render of Juno from behind: long black hair over the vest, the console in her right hand" loading="lazy"></div>
+  </div>
+  <div class="row three">
+    <div class="frame light p43 zoom"><img src="../assets/work/juno/face.jpg" alt="Close-up of Juno's face above the knitted blue scarf: sleepy eyes, red nose and a red crescent on her cheek" loading="lazy"></div>
+    <div class="frame light p43 zoom"><img src="../assets/work/juno/console.jpg" alt="Close-up of the handheld console in Juno's hand, with a small green game on its screen" loading="lazy"></div>
+    <div class="frame light p43 zoom"><img src="../assets/work/juno/boots.jpg" alt="Close-up of Juno's boots: one striped sock, one blue sock, chunky black soles" loading="lazy"></div>
+  </div>
+
+  <div class="credit">
+    <h2>Who did what</h2>
+    <p>
+      AI did much of the hands-on work here: image and video models made the source
+      pictures, and Claude wrote the Blender scripts. My part was the idea, the plan and
+      the judgement: choosing the character, deciding how to capture her, spotting what was
+      wrong at each step and saying when it was finished.
+    </p>
+  </div>
+
+  <section class="note">
+    <h2><span>Same cast</span>Two more from the same round</h2>
+    <p>
+      Juno is one of three characters I generated together. Mika and Ollie are still only
+      pictures.
+    </p>
+  </section>
+
+  <div class="row two narrow">
+    <div class="frame light tall zoom"><img src="../assets/work/juno/cast-mika.jpg" alt="AI still of Mika: a girl with a black bob, a retro visor headset, a lilac sweater and split mustard and black trousers" loading="lazy"><span class="cap">Mika</span></div>
+    <div class="frame light tall zoom"><img src="../assets/work/juno/cast-ollie.jpg" alt="AI still of Ollie: a boy with fox ears and a fox tail, a green hoodie, red clogs and a silver rocket backpack" loading="lazy"><span class="cap">Ollie</span></div>
+  </div>
+
+  <div class="pager">
+    <a class="btn" href="../index.html#work">← Back to work</a>
+    <a class="btn fill" href="splats.html">See the splats →</a>
+  </div>
+</main>
+<footer>© 2026 Lokesh Rawat — made with ComfyUI, Blender &amp; a small yellow moon 🌙</footer>
+<script src="../assets/motion.js"></script>
+<script src="../assets/lightbox.js"></script>
+</body>
+</html>
