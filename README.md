@@ -24,6 +24,7 @@ projects/
   keus.html                 Keus case study (consoles · wireless · spaces)
   splats.html               all Gaussian splats on one page
   night-ride-splat.html     Night Ride behind the scenes
+  game-area-splat.html      Game Area (ping-pong deck) behind the scenes
   not-safe-for-creatives.html   AI experiments (NSFC)
   <id>.html                 one page per render / ArtStation project
 assets/
