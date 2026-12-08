@@ -9,7 +9,7 @@ Portfolio of Lokesh Rawat, a 3D artist in Hyderabad. It covers 2 years of in-hou
 | Section | What it shows |
 | --- | --- |
 | **Work** | The Keus case study (consoles, wireless, spaces) and personal projects: Blender Pills and Pixel-Art Game House |
-| **Splats** | Three Gaussian splats you can fly through right on the homepage (Keus Office, Game Area, Night Ride) |
+| **Splats** | Three Gaussian splats (Keus Office, Game Area, Night Ride). Each card opens its own page, with the 3D fly-through at the top and the making-of below |
 | **Renders** | Personal render studies. Each one opens its own project page |
 | **AI corner** | A separate card for the hidden "NSFC" page of AI experiments |
 | **About / Contact** | A short bio and how to get in touch |
@@ -23,6 +23,7 @@ index.html                  homepage (Work, Splats, Renders, AI corner, About, C
 projects/
   keus.html                 Keus case study (consoles · wireless · spaces)
   splats.html               all Gaussian splats on one page
+  keus-office-splat.html    Keus Office splat page
   night-ride-splat.html     Night Ride behind the scenes
   game-area-splat.html      Game Area (ping-pong deck) behind the scenes
   not-safe-for-creatives.html   AI experiments (NSFC)
@@ -43,7 +44,7 @@ Open `index.html` in a browser. You don't need a server.
 Most homepage content comes from short lists at the bottom of `index.html`.
 
 - **A personal render:** add a line to `RENDERS`, e.g. `{img:"assets/artstation/ID_0.jpg", title:"Name"}`, and create a matching `projects/ID.html`.
-- **A new splat:** publish it in SuperSplat. The scene page is `https://superspl.at/scene/XXXX` and the embed is `https://superspl.at/s?id=XXXX`. Add a line to `SPLATS` in `index.html` (id, title, poster), save the poster in `assets/lab/`, and copy one of the sections in `projects/splats.html` too.
+- **A new splat:** publish it in SuperSplat. The scene page is `https://superspl.at/scene/XXXX` and the embed is `https://superspl.at/s?id=XXXX`. Copy `projects/keus-office-splat.html` as the splat's own page (the viewer goes at the top), add a line to `SPLATS` in `index.html` (title, `href` to that page, poster), save the poster in `assets/lab/`, and copy one of the sections in `projects/splats.html` too.
 - **Looping video:** use `<video class="loop" data-src="clip.mp4" poster="clip.jpg" muted loop playsinline preload="none">`. `motion.js` loads it only when it scrolls into view.
 
 ### Preparing media

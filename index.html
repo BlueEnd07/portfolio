@@ -183,12 +183,6 @@
     display:flex;align-items:center;justify-content:center;font-size:3rem;
     background:repeating-linear-gradient(45deg,#f3eee4 0 14px,#ebe4d6 14px 28px);
   }
-  .lab-media .play{
-    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-    background:var(--sun);border:1.5px solid var(--ink);border-radius:999px;padding:10px 22px;
-    font:inherit;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--ink);white-space:nowrap;
-  }
-  .lab-media .play:hover{background:var(--coral);color:#fff}
   .lab-body{padding:18px 20px 22px}
   .lab-link{display:inline-block;margin-top:12px;font-weight:700;color:var(--ink);border-bottom:2px solid var(--coral)}
   .lab-link:hover{color:var(--coral)}
@@ -210,10 +204,10 @@
   @media(max-width:640px){.splat-grid{grid-template-columns:1fr}}
   .splat-card .lab-media{aspect-ratio:4/3}
   .splat-card .num{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);display:block;margin-bottom:4px}
-  .splat-card .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:.88rem}
-  .splat-card .links a{font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--coral)}
-  .splat-card .links a:hover{color:var(--coral)}
-  .hint-line{color:var(--muted);font-size:.88rem;margin-top:18px}
+  .splat-card .lab-media img{transition:transform .5s ease}
+  .splat-card:hover .lab-media img{transform:scale(1.04)}
+  .splat-card .lab-link{font-size:.88rem}
+  @media(prefers-reduced-motion:reduce){.splat-card .lab-media img{transition:none}}
 
   /* ---------- AI corner (kept apart on purpose) ---------- */
   .ai-corner{display:grid;grid-template-columns:1fr minmax(280px,380px);gap:44px;align-items:center}
@@ -376,12 +370,12 @@
     <span class="kicker k-leaf">Gaussian splats</span>
     <h2>Real places you can fly through 🛰️</h2>
     <p class="desc">
-      Places I filmed on camera and turned into Gaussian splats: explorable 3D, right here in the
-      browser. Hit play on any of them to look around. A first step towards digital twins of real spaces.
+      Places I filmed on camera and turned into Gaussian splats: explorable 3D, right in the
+      browser. Open any of them to fly through it and see how it was made. A first step towards
+      digital twins of real spaces.
     </p>
   </div>
   <div class="splat-grid" id="splatGrid"></div>
-  <p class="hint-line reveal">Drag to look around, scroll to move. Only one loads at a time to go easy on your GPU.</p>
   <div class="tag-row reveal">
     <span class="tag">Gaussian Splatting</span>
     <span class="tag">Digital Twins</span>
@@ -486,54 +480,33 @@ const RENDERS = [
 ];
 
 /*
-  SPLATS — one line per capture. Publish from the SuperSplat editor: the scene page is
-  https://superspl.at/scene/XXXX and the embed link is https://superspl.at/s?id=XXXX.
-  Save a screenshot as the poster. "more" is an optional extra link.
+  SPLATS — one line per capture. The whole card is a link to the capture's own page
+  ("href"); the 3D viewer lives at the top of that page, not here on the home page.
+  Save a screenshot as the poster.
 */
 const SPLATS = [
-  {num:"01 · Interior", title:"Keus Office", id:"0ad2cab8", poster:"assets/lab/keus-office/poster.jpg",
+  {num:"01 · Interior", title:"Keus Office", href:"projects/keus-office-splat.html", cta:"Fly through it in 3D →", poster:"assets/lab/keus-office/poster.jpg",
    alt:"Gaussian splat of the Keus office lobby: stone floor, lit ceiling cove and the glass entrance to reception",
    desc:"The office entrance I walk into every morning. Glass, polished stone and plain walls make interiors a tough test."},
-  {num:"02 · Interior", title:"Game Area", id:"a178b859", poster:"assets/lab/pg-game-area/poster.jpg",
+  {num:"02 · Interior", title:"Game Area", href:"projects/game-area-splat.html", poster:"assets/lab/pg-game-area/poster.jpg",
    alt:"Gaussian splat of a games room: a blue ping-pong table under a glass skylight, with plants and a wooden floor",
-   desc:"A games room under a glass skylight. Strong daylight, reflections and see-through glass make it a stress test.",
-   more:{href:"projects/game-area-splat.html", text:"How I made it →"}},
-  {num:"03 · Street", title:"Night Ride", id:"92c1386f", poster:"assets/lab/splats/night-ride.jpg",
+   desc:"A games room under a glass skylight. Strong daylight, reflections and see-through glass make it a stress test."},
+  {num:"03 · Street", title:"Night Ride", href:"projects/night-ride-splat.html", poster:"assets/lab/splats/night-ride.jpg",
    alt:"Gaussian splat render of the covered cycle track at night, with lane markings and street lights",
-   desc:"A Hyderabad cycle track at night, filmed one-handed from a bike. About a million splats, later taken into Unreal.",
-   more:{href:"projects/night-ride-splat.html", text:"How I made it →"}},
+   desc:"A Hyderabad cycle track at night, filmed one-handed from a bike. About a million splats, later taken into Unreal."},
 ];
-const splatGrid = document.getElementById('splatGrid');
-splatGrid.innerHTML = SPLATS.map((it,i)=>`
-  <article class="lab splat-card reveal">
+document.getElementById('splatGrid').innerHTML = SPLATS.map(it=>`
+  <a class="lab lab-card splat-card reveal" href="${it.href}">
     <div class="lab-media">
       <img src="${it.poster}" alt="${it.alt}" loading="lazy">
-      <button class="play" type="button" data-i="${i}">▶ Fly through in 3D</button>
     </div>
     <div class="lab-body">
       <span class="num">${it.num}</span>
       <h3>${it.title}</h3>
       <p>${it.desc}</p>
-      <div class="links">
-        <a href="https://superspl.at/scene/${it.id}" target="_blank" rel="noopener">Full screen ↗</a>
-        ${it.more?`<a href="${it.more.href}">${it.more.text}</a>`:''}
-      </div>
+      <span class="lab-link">${it.cta||"Fly through it &amp; see how it was made →"}</span>
     </div>
-  </article>`).join('');
-/* splats are heavy: load a viewer only on click, and only one at a time */
-const splatSaved = new Map();
-splatGrid.addEventListener('click',e=>{
-  const b = e.target.closest('.play'); if(!b) return;
-  const box = b.parentElement, it = SPLATS[+b.dataset.i];
-  splatSaved.forEach((html,o)=>{ o.innerHTML = html; });
-  splatSaved.clear();
-  splatSaved.set(box, box.innerHTML);
-  const f = document.createElement('iframe');
-  f.src = `https://superspl.at/s?id=${it.id}`; f.title = `${it.title}: Gaussian splat`;
-  f.allow = 'fullscreen; xr-spatial-tracking; autoplay';
-  f.setAttribute('allowfullscreen','');
-  box.replaceChildren(f);
-});
+  </a>`).join('');
 
 /* AI corner: the blurred NSFC card */
 document.getElementById('aiCard').innerHTML = `

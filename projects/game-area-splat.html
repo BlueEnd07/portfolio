@@ -38,20 +38,28 @@
   <p class="sub">A ping-pong deck under a glass roof, rebuilt in 3D from one handheld clip</p>
   <p class="lede">
     I walked around the games deck for three and a half minutes with a camera in my hand.
-    That one clip became a Gaussian splat of about a million tiny blobs of colour that you
-    can fly through. The video below replays the scan: the room appears in the same order
-    the camera saw it.
+    That one clip became a Gaussian splat of about a million tiny blobs of colour. Fly
+    through it right here, then scroll down to see how it was made.
   </p>
 
+  <div class="frame splat" id="splat">
+    <img src="../assets/lab/pg-game-area/poster.jpg" alt="Game Area Gaussian splat preview: a blue ping-pong table under a glass skylight">
+    <button class="go" type="button">▶ Fly through it in 3D</button>
+  </div>
+  <p class="hint">Loads the live splat from SuperSplat. Drag to look around, scroll to move.
+    <a href="https://superspl.at/scene/a178b859" target="_blank" rel="noopener">Open full screen ↗</a></p>
+
   <div class="frame cine"><video class="loop" data-src="../assets/lab/pg-game-area/replay.mp4" poster="../assets/lab/pg-game-area/replay.jpg" muted loop playsinline controls preload="none" aria-label="Scan replay: the ping-pong deck builds up out of gaussians while a pale blue line traces the path the camera walked, with counters for the frame number and the gaussian count"></video></div>
-  <p class="hint">Scan replay, 40 s. The blue line is the path I walked, the small window is the source clip
-    at 6.8× speed, and the counter is how many gaussians are on screen.</p>
+  <p class="hint">Scan replay, 40 s: the room appears in the same order the camera saw it. The blue line is
+    the path I walked, the small window is the source clip at 6.8× speed, and the counter is how many
+    gaussians are on screen.</p>
 
   <dl class="facts">
     <div><dt>Capture</dt><dd>One clip · 3 min 25 s</dd></div>
     <div><dt>Frames used</dt><dd>361 of 4,924</dd></div>
     <div><dt>Splat</dt><dd>998,600 gaussians</dd></div>
     <div><dt>Training</dt><dd>30,000 steps · 52 min</dd></div>
+    <div><dt>Renders</dt><dd>Blender</dd></div>
   </dl>
 
   <section class="note">
@@ -103,50 +111,44 @@
       Training starts from the sparse points. It renders the scene from each camera, compares
       the result with the real frame and nudges the gaussians until the two match, adding
       more wherever detail is missing. After 30,000 steps (52 minutes on an RTX A5000) the
-      deck was 998,600 gaussians. The stills below are rendered from that splat with a
-      shallow depth of field.
+      deck was 998,600 gaussians.
+    </p>
+  </section>
+
+  <section class="note">
+    <h2><span>05 · Blender</span>Rendering the splat like a 3D scene</h2>
+    <p>
+      The stills below are all rendered in Blender. I imported the splat, cleaned up the
+      messy parts of the scan and made a few tweaks. After that it works like any other
+      scene: I placed cameras, used a shallow depth of field and tried different lighting
+      for each shot.
     </p>
   </section>
 
   <div class="row three">
-    <div class="frame cine zoom"><img src="../assets/lab/pg-game-area/render-1.jpg" alt="Render of the splat: close on the net post and the edge of the table, with soft green plants behind" loading="lazy"></div>
-    <div class="frame cine zoom"><img src="../assets/lab/pg-game-area/render-5.jpg" alt="Render of the splat: very close on the net and the white centre line of the table" loading="lazy"></div>
-    <div class="frame cine zoom"><img src="../assets/lab/pg-game-area/render-6.jpg" alt="Render of the splat: low across the table top along the net, with terracotta pots out of focus behind" loading="lazy"></div>
+    <div class="frame cine zoom"><img src="../assets/lab/pg-game-area/render-1.jpg" alt="Blender render of the splat: close on the net post and the edge of the table, with soft green plants behind" loading="lazy"></div>
+    <div class="frame cine zoom"><img src="../assets/lab/pg-game-area/render-5.jpg" alt="Blender render of the splat: very close on the net and the white centre line of the table" loading="lazy"></div>
+    <div class="frame cine zoom"><img src="../assets/lab/pg-game-area/render-6.jpg" alt="Blender render of the splat: low across the table top along the net, with terracotta pots out of focus behind" loading="lazy"></div>
   </div>
-  <div class="frame cine zoom stack"><img src="../assets/lab/pg-game-area/render-2.jpg" alt="Render of the splat: the whole blue table and its net on the wooden deck, with planters along the wall" loading="lazy"></div>
+  <div class="frame cine zoom stack"><img src="../assets/lab/pg-game-area/render-2.jpg" alt="Blender render of the splat: the whole blue table and its net on the wooden deck, with planters along the wall" loading="lazy"></div>
   <div class="row two">
-    <div class="frame cine zoom"><img src="../assets/lab/pg-game-area/render-3.jpg" alt="Render of the splat: the table seen from straight above, with pendant lamps and palm leaves at the edges" loading="lazy"></div>
-    <div class="frame cine zoom"><img src="../assets/lab/pg-game-area/render-4.jpg" alt="Render of the splat: the whole deck from high above, looking like a miniature model" loading="lazy"></div>
+    <div class="frame cine zoom"><img src="../assets/lab/pg-game-area/render-3.jpg" alt="Blender render of the splat: the table seen from straight above, with pendant lamps and palm leaves at the edges" loading="lazy"></div>
+    <div class="frame cine zoom"><img src="../assets/lab/pg-game-area/render-4.jpg" alt="Blender render of the splat: the whole deck from high above, looking like a miniature model" loading="lazy"></div>
   </div>
 
   <section class="note">
-    <h2><span>05 · Cut-out</span>The table on its own</h2>
+    <h2><span>06 · Cut-out</span>The table on its own</h2>
     <p>
-      A splat can be edited like any other 3D asset. Here the table is cut out of the scan
-      and sits alone on a plain backdrop, like a product shot. It is the same capture,
-      just cropped.
+      In Blender I also separated the table from the rest of the room. Here it sits alone
+      on a plain backdrop, like a product shot. It is the same capture, with everything
+      else removed.
     </p>
   </section>
 
   <div class="row two">
-    <div class="frame cine zoom"><img src="../assets/lab/pg-game-area/render-7.jpg" alt="The ping-pong table cut out of the scan, alone on a dark grey backdrop" loading="lazy"></div>
-    <div class="frame cine zoom"><img src="../assets/lab/pg-game-area/render-8.jpg" alt="The ping-pong table cut out of the scan, alone on a deep red backdrop" loading="lazy"></div>
+    <div class="frame cine zoom"><img src="../assets/lab/pg-game-area/render-7.jpg" alt="Blender render: the ping-pong table separated from the scan, alone on a dark grey backdrop" loading="lazy"></div>
+    <div class="frame cine zoom"><img src="../assets/lab/pg-game-area/render-8.jpg" alt="Blender render: the ping-pong table separated from the scan, alone on a deep red backdrop" loading="lazy"></div>
   </div>
-
-  <section class="note">
-    <h2><span>06 · Explore</span>Fly through it yourself</h2>
-    <p>
-      The finished splat is published on SuperSplat, so it runs live in the browser.
-      Click the button to load it here.
-    </p>
-  </section>
-
-  <div class="frame splat" id="splat">
-    <img src="../assets/lab/pg-game-area/poster.jpg" alt="Game Area Gaussian splat preview: a blue ping-pong table under a glass skylight" loading="lazy">
-    <button class="go" type="button">▶ Fly through it in 3D</button>
-  </div>
-  <p class="hint">Drag to look around, scroll to move.
-    <a href="https://superspl.at/scene/a178b859" target="_blank" rel="noopener">Open full screen ↗</a></p>
 
   <section class="note">
     <h2><span>What I learned</span>Notes for the next capture</h2>
@@ -160,7 +162,7 @@
   </section>
 
   <div class="pager">
-    <a class="btn" href="splats.html">← All splats</a>
+    <a class="btn" href="keus-office-splat.html">← Keus Office</a>
     <a class="btn fill" href="night-ride-splat.html">Night Ride: behind the scenes →</a>
   </div>
 </main>
