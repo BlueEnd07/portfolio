@@ -33,6 +33,7 @@ assets/
   case.css                  shared styles for project pages
   motion.js                 lazy-loads and plays looping videos
   lightbox.js               click-to-zoom for images
+  floaties.js               floating tool icons in the page margins, on every page
   work/   lab/   nsfc/   artstation/   images and videos
 ```
 
