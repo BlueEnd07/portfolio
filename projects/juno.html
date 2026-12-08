@@ -11,12 +11,11 @@
   .tall{aspect-ratio:3/4}
   .p43{aspect-ratio:4/3}
   .sq{aspect-ratio:1/1}
-  .duo{aspect-ratio:3/2}
+  .row.lead{grid-template-columns:16fr 9fr}
   .strip{aspect-ratio:15/4}
   .hullf{aspect-ratio:12/5}
   .matchf{aspect-ratio:9/4}
   .fill{height:100%}
-  .cap.mid{left:calc(50% + 12px)}
   .hint{color:var(--muted);font-size:.9rem;margin:10px 0 34px}
   .facts{margin-top:34px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
   .stack{margin-bottom:22px}
@@ -27,7 +26,7 @@
   }
   .credit h2{font-size:1.05rem;font-weight:800;margin-bottom:8px}
   .credit p{color:var(--muted);max-width:70ch}
-  @media(max-width:760px){.fill{height:auto;aspect-ratio:3/4}}
+  @media(max-width:760px){.fill{height:auto;aspect-ratio:3/4}.row.lead{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -48,12 +47,11 @@
     the ones that went wrong.
   </p>
 
-  <div class="frame light duo">
-    <video class="loop" data-src="../assets/work/juno/turn.mp4" poster="../assets/work/juno/turn.jpg" muted loop playsinline preload="none" aria-label="Two turntables side by side: on the left the AI-generated video of Juno, on the right the Blender model rendered from the same camera path"></video>
-    <span class="cap">AI video</span><span class="cap mid">Blender model, same camera</span>
+  <div class="row lead">
+    <div class="frame light p43 zoom"><img src="../assets/work/juno/sheet2d.jpg" alt="Flat 2D character sheet of Juno made with AI: front, side and back views and a head close-up, with a blue scarf, black vest, olive shorts and a yellow moon above her head"><span class="cap">Where it started · AI character sheet</span></div>
+    <div class="frame light tall"><video class="loop" data-src="../assets/work/juno/turn.mp4" poster="../assets/work/juno/turn.jpg" muted loop playsinline preload="none" aria-label="The finished Blender model of Juno turning slowly on the spot in a soft off-white studio"></video><span class="cap">Where it ended · Blender model</span></div>
   </div>
-  <p class="hint">Left: the turntable a video model made. Right: the finished Blender model, rendered
-    from the same 124 camera positions.</p>
+  <p class="hint">Left: the AI-drawn character sheet. Right: the finished model, lit and rendered in Blender.</p>
 
   <dl class="facts">
     <div><dt>Source</dt><dd>1 AI still</dd></div>
@@ -70,14 +68,16 @@
       The first picture came from Krea 2 in ComfyUI, from a written description: a sleepy
       teenager, a thick blue scarf, a black puffer vest, mismatched socks, a handheld console
       and a small moon floating over her head. Qwen-Image then redrew the same character as
-      a flat 2D turnaround, to check that the design still worked from the front, the side
-      and the back.
+      the flat 2D turnaround at the top of this page, to check that the design still worked
+      from the front, the side and the back. Juno was one of three characters from the same
+      round. She is the one I took further; Mika and Ollie are still only pictures.
     </p>
   </section>
 
-  <div class="row feature">
-    <div class="frame light p43 zoom"><img src="../assets/work/juno/sheet2d.jpg" alt="Flat 2D character sheet of Juno: front, side and back views and a head close-up, with a blue scarf, black vest, olive shorts and a yellow moon above her head" loading="lazy"><span class="cap">2D turnaround · Qwen-Image</span></div>
-    <div class="frame light fill zoom"><img src="../assets/work/juno/toy.jpg" alt="The first AI still of Juno as a soft toy-like 3D figure on an off-white background" loading="lazy"><span class="cap">First still · Krea 2</span></div>
+  <div class="row three">
+    <div class="frame light tall zoom"><img src="../assets/work/juno/toy.jpg" alt="The first AI still of Juno as a soft toy-like 3D figure on an off-white background" loading="lazy"><span class="cap">Juno · first still, Krea 2</span></div>
+    <div class="frame light tall zoom"><img src="../assets/work/juno/cast-mika.jpg" alt="AI still of Mika: a girl with a black bob, a retro visor headset, a lilac sweater and split mustard and black trousers" loading="lazy"><span class="cap">Mika</span></div>
+    <div class="frame light tall zoom"><img src="../assets/work/juno/cast-ollie.jpg" alt="AI still of Ollie: a boy with fox ears and a fox tail, a green hoodie, red clogs and a silver rocket backpack" loading="lazy"><span class="cap">Ollie</span></div>
   </div>
 
   <section class="note">
@@ -168,20 +168,26 @@
       Every piece is its own object: each boot, sock, pocket flap and console button. The
       knit of the scarf is real geometry. The fleece, felt and plastic are 29 materials made
       from nodes, and the only image in the file is the little game on the console screen.
-      She has no rig yet, so for now she only stands.
+      She has no rig yet, so for now she only stands. The wireframe shows the mesh as it
+      was modelled, 58,065 faces, before Blender smooths it for the render.
     </p>
   </section>
 
-  <div class="row two">
+  <div class="row three">
     <div class="frame light tall zoom"><img src="../assets/work/juno/clay.jpg" alt="Clay render of the Juno model: one plain grey material, showing only the shapes" loading="lazy"><span class="cap">Clay · shapes only</span></div>
+    <div class="frame light tall zoom"><img src="../assets/work/juno/wire.jpg" alt="Wireframe render of the Juno model: the mesh lines drawn in black over a plain clay surface, full body" loading="lazy"><span class="cap">Wireframe · the mesh</span></div>
     <div class="frame light tall zoom"><img src="../assets/work/juno/explode.jpg" alt="Exploded view of the Juno model: hair, head, face, scarf, sweater, vest, arms, shorts, leggings, socks and boots floating apart" loading="lazy"><span class="cap">Taken apart</span></div>
+  </div>
+  <div class="row two">
+    <div class="frame light p43 zoom"><img src="../assets/work/juno/wire-face.jpg" alt="Wireframe close-up of Juno's head, hair and knitted scarf, showing the mesh lines of each stitch" loading="lazy"><span class="cap">Wireframe · head and scarf</span></div>
+    <div class="frame light p43 zoom"><img src="../assets/work/juno/wire-boots.jpg" alt="Wireframe close-up of Juno's socks and boots, showing the mesh lines of the soles and tread" loading="lazy"><span class="cap">Wireframe · boots</span></div>
   </div>
 
   <section class="note">
     <h2><span>08 · Renders</span>Juno in Blender</h2>
     <p>
-      These are rendered in Cycles from the finished file, with three soft lights and a
-      plain backdrop.
+      These are rendered in Cycles from the finished file, with five soft lights and a
+      plain off-white backdrop, close to the look of the first AI still.
     </p>
   </section>
 
@@ -203,19 +209,6 @@
       the judgement: choosing the character, deciding how to capture her, spotting what was
       wrong at each step and saying when it was finished.
     </p>
-  </div>
-
-  <section class="note">
-    <h2><span>Same cast</span>Two more from the same round</h2>
-    <p>
-      Juno is one of three characters I generated together. Mika and Ollie are still only
-      pictures.
-    </p>
-  </section>
-
-  <div class="row two narrow">
-    <div class="frame light tall zoom"><img src="../assets/work/juno/cast-mika.jpg" alt="AI still of Mika: a girl with a black bob, a retro visor headset, a lilac sweater and split mustard and black trousers" loading="lazy"><span class="cap">Mika</span></div>
-    <div class="frame light tall zoom"><img src="../assets/work/juno/cast-ollie.jpg" alt="AI still of Ollie: a boy with fox ears and a fox tail, a green hoodie, red clogs and a silver rocket backpack" loading="lazy"><span class="cap">Ollie</span></div>
   </div>
 
   <div class="pager">
